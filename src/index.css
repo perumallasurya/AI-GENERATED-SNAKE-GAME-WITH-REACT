@@ -1,0 +1,91 @@
+@import url('https://fonts.googleapis.com/css2?family=Press+Start+2P&family=VT323&display=swap');
+@import "tailwindcss";
+
+@theme {
+  --font-sans: "VT323", monospace;
+  --font-mono: "Press Start 2P", monospace;
+}
+
+@layer utilities {
+  .glitch-text {
+    position: relative;
+    display: inline-block;
+  }
+  
+  .glitch-text::before,
+  .glitch-text::after {
+    content: attr(data-text);
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    opacity: 0.9;
+  }
+  
+  .glitch-text::before {
+    color: #0ff;
+    z-index: -1;
+    left: 4px;
+    animation: glitch-anim 0.2s infinite linear alternate-reverse;
+  }
+  
+  .glitch-text::after {
+    color: #f0f;
+    z-index: -2;
+    left: -4px;
+    animation: glitch-anim2 0.3s infinite linear alternate-reverse;
+  }
+
+  .scanlines {
+    background: linear-gradient(to bottom, rgba(255,255,255,0), rgba(255,255,255,0) 50%, rgba(0,0,0,0.3) 50%, rgba(0,0,0,0.3));
+    background-size: 100% 4px;
+  }
+
+  .crt-flicker {
+    animation: flicker 0.15s infinite;
+  }
+}
+
+@keyframes glitch-anim {
+  0% { clip-path: inset(20% 0 80% 0); transform: translate(-4px, 2px); }
+  20% { clip-path: inset(60% 0 10% 0); transform: translate(4px, -2px); }
+  40% { clip-path: inset(40% 0 50% 0); transform: translate(-4px, 4px); }
+  60% { clip-path: inset(80% 0 5% 0); transform: translate(4px, -4px); }
+  80% { clip-path: inset(10% 0 70% 0); transform: translate(-2px, 2px); }
+  100% { clip-path: inset(30% 0 50% 0); transform: translate(2px, -2px); }
+}
+
+@keyframes glitch-anim2 {
+  0% { clip-path: inset(10% 0 60% 0); transform: translate(4px, -2px); }
+  20% { clip-path: inset(30% 0 20% 0); transform: translate(-4px, 4px); }
+  40% { clip-path: inset(70% 0 10% 0); transform: translate(4px, 2px); }
+  60% { clip-path: inset(20% 0 50% 0); transform: translate(-4px, -2px); }
+  80% { clip-path: inset(50% 0 30% 0); transform: translate(2px, 4px); }
+  100% { clip-path: inset(5% 0 80% 0); transform: translate(-2px, -4px); }
+}
+
+@keyframes flicker {
+  0% { opacity: 0.95; }
+  5% { opacity: 0.85; }
+  10% { opacity: 0.95; }
+  15% { opacity: 1; }
+  100% { opacity: 1; }
+}
+
+body {
+  background-color: #050505;
+  color: #00ffff;
+}
+
+.noise-overlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100vw;
+  height: 100vh;
+  pointer-events: none;
+  z-index: 50;
+  opacity: 0.12;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noiseFilter'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noiseFilter)'/%3E%3C/svg%3E");
+}
